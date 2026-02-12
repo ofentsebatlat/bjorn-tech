@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Logged Out - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-header">
+        <h1>You Have Been Logged Out</h1>
+    </div>
+
+    <div class="success-message">
+        <p>✓ You have been successfully logged out.</p>
+        <p>Thank you for visiting our store!</p>
+    </div>
+
+    <div class="form-actions">
+        <a href="{% url 'login' %}" class="btn btn-primary">Login Again</a>
+        <a href="{% url 'store:home' %}" class="btn btn-outline">Browse Products</a>
+    </div>
+</div>
+{% endblock %}

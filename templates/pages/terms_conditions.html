@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Terms & Conditions - Bjorn-Tech{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="h4 mb-0">Terms & Conditions</h1>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <p class="text-muted">Last updated: February 9, 2025</p>
+                    </div>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">1. Introduction</h2>
+                        <p>Welcome to Bjorn-Tech. These Terms of Service ("Terms") govern your access to and use of the Bjorn-Tech website, products, and services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms and our Privacy Policy.</p>
+                    </section>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">2. Accounts and Registration</h2>
+                        <p>To access certain features of our Services, you must register for an account. When you register, you agree to provide accurate, current, and complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
+                    </section>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">3. Products and Pricing</h2>
+                        <p>All products are subject to availability. We reserve the right to discontinue any products at any time for any reason. Prices for our products are subject to change without notice.</p>
+                    </section>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">4. Returns and Refunds</h2>
+                        <p>We accept returns within 30 days of purchase. To be eligible for a return, your item must be unused and in the same condition that you received it. Please contact our customer service for return instructions.</p>
+                    </section>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">5. Intellectual Property</h2>
+                        <p>All content included on this site, such as text, graphics, logos, images, and software, is the property of Bjorn-Tech or its content suppliers and protected by international copyright laws.</p>
+                    </section>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">6. Limitation of Liability</h2>
+                        <p>Bjorn-Tech shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your access to or use of, or inability to access or use, the Services.</p>
+                    </section>
+
+                    <section class="mb-5">
+                        <h2 class="h5 mb-3">7. Changes to Terms</h2>
+                        <p>We reserve the right to modify these Terms at any time. We will provide notice of any changes by updating the date at the top of these Terms.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="h5 mb-3">8. Contact Us</h2>
+                        <p>If you have any questions about these Terms, please contact us at <a href="mailto:info@bjorn-tech.com">info@bjorn-tech.com</a>.</p>
+                    </section>
+                </div>
+                <div class="card-footer bg-light">
+                    <a href="{% url 'store:home' %}" class="btn btn-outline-primary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Bjorn-Tech{% endblock %}
+
+{% block extra_css %}
+<style>
+    .password-field {
+        position: relative;
+    }
+    
+    .password-input-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .password-input-group input[type="password"],
+    .password-input-group input[type="text"] {
+        padding-right: 40px;
+        width: 100%;
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #6c757d;
+        z-index: 10;
+        padding: 4px;
+        transition: color 0.2s ease;
+    }
+    
+    .toggle-password:hover {
+        color: #2c3e50;
+    }
+    
+    .toggle-password i {
+        font-size: 1.1em;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-header">
+        <h1>Create an account</h1>
+    </div>
+
+    <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div class="invalid-feedback">
+                    {% for error in form.username.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="invalid-feedback">
+                    {% for error in form.email.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group password-field">
+            <label for="{{ form.password1.id_for_label }}" class="form-label">Password</label>
+            <div class="password-input-group">
+                {{ form.password1 }}
+                <span class="toggle-password" data-target="{{ form.password1.id_for_label }}">
+                    <i class="far fa-eye"></i>
+                </span>
+            </div>
+            {% if form.password1.errors %}
+                <div class="invalid-feedback">
+                    {% for error in form.password1.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group password-field">
+            <label for="{{ form.password2.id_for_label }}" class="form-label">Confirm Password</label>
+            <div class="password-input-group">
+                {{ form.password2 }}
+                <span class="toggle-password" data-target="{{ form.password2.id_for_label }}">
+                    <i class="far fa-eye"></i>
+                </span>
+            </div>
+            {% if form.password2.errors %}
+                <div class="invalid-feedback">
+                    {% for error in form.password2.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-check">
+            {{ form.terms_accepted }}
+            <label class="form-check-label" for="{{ form.terms_accepted.id_for_label }}">
+                I agree to the <a href="{% url 'store:terms_conditions' %}" target="_blank">Terms & Conditions</a> and 
+                <a href="{% url 'store:privacy_policy' %}" target="_blank">Privacy Policy</a>
+                
+            </label>
+            {% if form.terms_accepted.errors %}
+                <div class="invalid-feedback">
+                    {% for error in form.terms_accepted.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+        </div>
+        <div class="form-links">
+            <p>Already have an account? <a href="{% url 'login' %}">LogIn</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

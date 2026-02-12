@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - Bjorn-Tech{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Your Shopping Cart</h1>
+    
+    {% if cart.items.all %}
+        <div class="cart-container">
+            <div class="cart-items">
+                {% for item in cart.items.all %}
+                <div class="cart-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-product-image">
+                            {% else %}
+                                <div class="no-image-placeholder">No Image</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <h4>{{ item.product.name }}</h4>
+                            <p class="text-muted">SKU: {{ item.product.id }}</p>
+                        </div>
+                        <div class="col-md-2">
+                            <form action="{% url 'store:update_cart_item' item.id %}" method="post" class="quantity-form">
+                                {% csrf_token %}
+                                <div class="input-group">
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" 
+                                           max="{{ item.product.stock_quantity }}" class="form-control quantity-input">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary update-quantity-btn" title="Update quantity">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <p class="price">R{{ item.product.price }}</p>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <p class="subtotal">R{{ item.subtotal }}</p>
+                        </div>
+                        <div class="col-md-1 text-right">
+                            <form action="{% url 'store:remove_from_cart' item.id %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link text-danger" title="Remove item">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                {% endfor %}
+            </div>
+            
+            <div class="cart-summary">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="promo-code">
+                            <h4>Have a promo code?</h4>
+                            <form class="form-inline">
+                                <div class="input-group w-100">
+                                    <input type="text" class="form-control" placeholder="Enter promo code">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary" type="submit">Apply</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="order-summary">
+                            <h4>Order Summary</h4>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span>R{{ cart.total|floatformat:2 }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping:</span>
+                                <span>Calculated at checkout</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax:</span>
+                                <span>Calculated at checkout</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between font-weight-bold">
+                                <span>Total:</span>
+                                <span>R{{ cart.total|floatformat:2 }}</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="{% url 'store:checkout' %}" class="btn btn-primary btn-lg btn-block">
+                                    Proceed to Checkout
+                                </a>
+                                <a href="{% url 'store:product_list' %}" class="btn btn-outline-secondary btn-block mt-2">
+                                    Continue Shopping
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-cart text-center py-5">
+            <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+            <h3>Your cart is empty</h3>
+            <p class="text-muted mb-4">Looks like you haven't added any items to your cart yet.</p>
+            <a href="{% url 'store:product_list' %}" class="btn btn-primary btn-sm">
+                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+    
+    .cart-item .col-md-2 {
+        max-width: 80px;
+        padding: 0 5px;
+    }
+    
+    .cart-product-image {
+        width: 60px !important;
+        height: 60px !important;
+        object-fit: contain !important;
+        border-radius: 4px;
+        border: 1px solid #eee;
+        padding: 2px;
+        background: white;
+    }
+    
+    .no-image-placeholder {
+        width: 60px;
+        height: 60px;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        border-radius: 4px;
+        font-size: 0.8rem;
+    }
+    
+    .quantity-form {
+        max-width: 120px;
+    }
+    
+    .quantity-form .input-group {
+        flex-wrap: nowrap;
+    }
+    
+    .quantity-input {
+        width: 50px;
+        text-align: center;
+        padding: 0.25rem 0.5rem;
+        height: calc(1.5em + 0.5rem + 2px);
+    }
+    
+    .btn-outline-secondary, .btn-danger, .btn-primary {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        border-radius: 0.2rem;
+    }
+    
+    .btn-outline-secondary {
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .btn-link {
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .btn i {
+        font-size: 0.875rem;
+    }
+    
+    .price, .subtotal {
+        font-weight: 500;
+        margin: 0;
+        font-size: 1rem;
+    }
+    
+    .subtotal {
+        color: #28a745;
+        font-weight: 600;
+    }
+    
+    .order-summary {
+        background-color: #f8f9fa;
+        padding: 1.25rem;
+        border-radius: 5px;
+        margin-top: 1.5rem;
+    }
+    
+    .empty-cart {
+        max-width: 500px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .btn-link.text-danger {
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .btn-link.text-danger:hover {
+        color: #dc3545 !important;
+        text-decoration: none;
+    }
+    
+    /* Make action buttons more visible */
+    .btn-outline-secondary {
+        border-color: #6c757d;
+        color: #6c757d;
+    }
+    
+    .update-quantity-btn {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+    
+    .update-quantity-btn i {
+        font-size: 0.7rem;
+    }
+    
+    .update-quantity-btn:hover {
+        background-color: transparent;
+        color: #6c757d;
+        cursor: pointer;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .cart-item > div {
+            margin-bottom: 1rem;
+        }
+        
+        .cart-item img {
+            max-width: 60px;
+        }
+        
+        .no-image-placeholder {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .quantity-form {
+            max-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
